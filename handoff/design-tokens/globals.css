@@ -1,0 +1,95 @@
+/* ================================================================
+   Almanac — globals.css
+   Drop into app/globals.css. Loads fonts, sets root vars, exposes
+   accent/season switching via [data-attr] on <html>.
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ----- Root tokens ----- */
+:root {
+  /* Default = grass */
+  --accent:      #22a44a;
+  --accent-soft: #bfe9c9;
+  --accent-deep: #157a36;
+
+  /* Display font — sans by default */
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+[data-accent="fairway"] {
+  --accent:      #3eb655;
+  --accent-soft: #cdeed1;
+  --accent-deep: #1f7d36;
+}
+[data-accent="emerald"] {
+  --accent:      #0a9956;
+  --accent-soft: #b5e6cd;
+  --accent-deep: #06703f;
+}
+
+[data-display="serif"] {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* ----- Base reset on top of Tailwind ----- */
+@layer base {
+  html {
+    color: theme('colors.ink.DEFAULT');
+    background: theme('colors.paper.DEFAULT');
+    font-family: theme('fontFamily.body');
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    text-wrap: pretty;
+  }
+  h1, h2, h3, h4 { font-family: theme('fontFamily.display'); }
+  ::selection { background: var(--accent-soft); color: var(--accent-deep); }
+}
+
+/* ----- Utility classes (carryovers from the prototype) ----- */
+@layer components {
+  .alm-card {
+    @apply bg-paper border border-line rounded-card;
+  }
+  .alm-tile-dark {
+    @apply bg-paper-dark text-paper rounded-tile;
+  }
+  .alm-btn-primary {
+    @apply inline-flex items-center gap-2 rounded-pill px-5 py-2.5
+           bg-accent text-white font-medium text-[15px] tracking-tight
+           transition active:scale-[0.96] hover:brightness-110;
+  }
+  .alm-btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-pill px-5 py-2.5
+           border border-current text-accent font-medium text-[15px] tracking-tight
+           transition active:scale-[0.96];
+  }
+  .alm-input {
+    @apply w-full rounded-pill bg-paper border border-line px-4 py-3
+           outline-none transition focus:border-transparent
+           focus:ring-2 focus:ring-accent;
+  }
+  .alm-chip {
+    @apply inline-flex items-center gap-1.5 rounded-pill px-3 py-1
+           text-xs font-medium bg-paper-warm text-ink-muted;
+  }
+  .alm-chip-accent {
+    background: color-mix(in srgb, var(--accent) 12%, white);
+    color: var(--accent);
+  }
+  .alm-eyebrow {
+    @apply text-eyebrow uppercase text-ink-faint;
+  }
+  .alm-stipple {
+    background-image: radial-gradient(rgba(26,24,20,0.06) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .alm-scroll::-webkit-scrollbar { width: 0; height: 0; }
+  .alm-scroll { scrollbar-width: none; }
+}
